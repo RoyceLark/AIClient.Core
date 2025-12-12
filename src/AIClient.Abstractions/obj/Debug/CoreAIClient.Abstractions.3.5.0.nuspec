@@ -1,0 +1,24 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>CoreAIClient.Abstractions</id>
+    <version>3.5.0</version>
+    <authors>CoreAIClient Contributors</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/yourusername/CoreAIClient</projectUrl>
+    <description>Core abstractions for provider-agnostic AI/LLM client library</description>
+    <copyright>Copyright © 2024 CoreAIClient Contributors</copyright>
+    <tags>ai llm openai anthropic gemini abstractions</tags>
+    <repository type="git" url="https://github.com/yourusername/CoreAIClient" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="Microsoft.Extensions.Caching.Abstractions" version="10.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Source\LLM\CoreAIClient\README.md" target="\README.md" />
+  </files>
+</package>

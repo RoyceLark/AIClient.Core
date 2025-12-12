@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>AIClient</id>
+    <version>1.0.0</version>
+    <authors>Royce Lark Corporations</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>Icon2.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/roycelark/AIClient</projectUrl>
+    <description>Complete unified AI/LLM client library for .NET with support for OpenAI (GPT-4, ChatGPT), Anthropic (Claude), Google Gemini, and Ollama. Includes 39 enterprise features: circuit breakers, rate limiting, caching, graceful degradation, cost tracking, health checks, model mapping, LangChain integration, vector database, RAG, and fine-tuning support.</description>
+    <releaseNotes>v1.0.0 - Complete Release:
+
+			Core Features (39):
+			- Multi-provider support (OpenAI, Anthropic, Gemini, Ollama)
+			- Circuit breakers &amp; rate limiting
+			- Response caching (memory + distributed)
+			- Retry strategies with exponential backoff
+			- Cost tracking &amp; monitoring
+			- Health checks &amp; metrics
+			- Graceful degradation with fallbacks
+			- Model mapping (simple + dynamic)
+			- Request batching &amp; deduplication
+			- Semantic caching
+			- Content safety filters
+			- Prompt templates
+			- A/B testing support
+			- Token budgets
+			- Input/output validation
+			- Conversation storage
+			- Audit logging
+			- Event system
+			- Timeout management
+			- And 20+ more enterprise features
+
+			Advanced Features:
+			- LangChain integration (v4.0)
+			- Vector database support (v4.1)
+			- RAG - Retrieval-Augmented Generation (v4.2)
+			- Fine-tuning support (v5.0)
+
+			Provider Support:
+			- OpenAI: GPT-4o, GPT-4, GPT-3.5, DALL-E, Embeddings
+			- Anthropic: Claude 3.5 Sonnet, Opus, Haiku
+			- Google: Gemini Pro, Flash
+			- Ollama: All local models
+
+			All providers support:
+			- Streaming responses
+			- Embeddings (where available)
+			- Multi-modal/vision (where available)
+			- Function calling (where available)</releaseNotes>
+    <copyright>Copyright (c) 2025 Royce Lark Contributors</copyright>
+    <tags>ai llm openai gpt4 chatgpt anthropic claude gemini ollama langchain rag vector-database fine-tuning embeddings streaming multi-provider</tags>
+    <repository type="git" url="https://github.com/roycelark/AIClient" />
+    <dependencies>
+      <group targetFramework="net8.0">
+        <dependency id="AIClient.Abstractions" version="1.0.1" exclude="Build,Analyzers" />
+        <dependency id="Microsoft.Extensions.Logging.Abstractions" version="10.0.1" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Source\LLM\CoreAIClient\README.md" target="\README.md" />
+    <file src="C:\Users\gmohan.g\Desktop\Icon2.png" target="\Icon2.png" />
+    <file src="C:\Source\LLM\CoreAIClient\CHANGELOG.md" target="\CHANGELOG.md" />
+    <file src="C:\Source\LLM\CoreAIClient\LICENSE" target="\LICENSE" />
+  </files>
+</package>

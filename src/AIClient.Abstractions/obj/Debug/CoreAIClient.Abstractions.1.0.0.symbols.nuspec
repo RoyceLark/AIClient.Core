@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>CoreAIClient.Abstractions</id>
+    <version>1.0.0</version>
+    <authors>AIClient Contributors</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>Icon.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/roycelark/AIClient</projectUrl>
+    <description>Core abstractions and interfaces for AIClient - a unified multi-provider AI/LLM client library for .NET supporting OpenAI, Anthropic, Google Gemini, and Ollama.</description>
+    <releaseNotes>v3.5.0:
+			- Complete interface definitions for all 39 features
+			- Multi-provider support (OpenAI, Anthropic, Gemini, Ollama)
+			- LangChain, Vector DB, RAG, and Fine-tuning abstractions
+			- Full XML documentation</releaseNotes>
+    <copyright>Copyright (c) 2025 Royce Lark Corporation</copyright>
+    <tags>ai llm openai anthropic claude gemini ollama chatgpt gpt4 abstractions interfaces</tags>
+    <repository type="git" url="https://github.com/roycelark/AIClient" />
+    <dependencies>
+      <group targetFramework="net8.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="C:\Source\LLM\CoreAIClient\src\AIClient.Abstractions\bin\Debug\net8.0\AIClient.Abstractions.pdb" target="lib\net8.0\AIClient.Abstractions.pdb" />
+  </files>
+</package>

@@ -1,0 +1,105 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+
+		<!-- NuGet Package Properties -->
+		<PackageId>AIClient</PackageId>
+		<Version>1.0.1</Version>
+		<Authors>Royce Lark Corporations</Authors>
+		<Company>Royce Lark Corporations</Company>
+		<Product>AIClient</Product>
+		<Description>Complete unified AI/LLM client library for .NET with support for OpenAI (GPT-4, ChatGPT), Anthropic (Claude), Google Gemini, and Ollama. Includes 39 enterprise features: circuit breakers, rate limiting, caching, graceful degradation, cost tracking, health checks, model mapping, LangChain integration, vector database, RAG, and fine-tuning support.</Description>
+		<PackageTags>ai;llm;openai;gpt4;chatgpt;anthropic;claude;gemini;ollama;langchain;rag;vector-database;fine-tuning;embeddings;streaming;multi-provider</PackageTags>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageProjectUrl>https://github.com/roycelark/AIClient</PackageProjectUrl>
+		<RepositoryUrl>https://github.com/roycelark/AIClient</RepositoryUrl>
+		<RepositoryType>git</RepositoryType>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<PackageIcon>Icon2.png</PackageIcon>
+		<Copyright>Copyright (c) 2025 Royce Lark Contributors</Copyright>
+		<GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+		
+		<!-- Meta-package settings -->
+		<IsPackable>true</IsPackable>
+		<IncludeBuildOutput>false</IncludeBuildOutput>
+		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+		<IncludeSymbols>false</IncludeSymbols>
+		<SymbolPackageFormat>snupkg</SymbolPackageFormat>
+		
+		<!-- Documentation -->
+		<PackageReleaseNotes>
+			v1.0.0 - Complete Release:
+
+			Core Features (39):
+			- Multi-provider support (OpenAI, Anthropic, Gemini, Ollama)
+			- Circuit breakers &amp; rate limiting
+			- Response caching (memory + distributed)
+			- Retry strategies with exponential backoff
+			- Cost tracking &amp; monitoring
+			- Health checks &amp; metrics
+			- Graceful degradation with fallbacks
+			- Model mapping (simple + dynamic)
+			- Request batching &amp; deduplication
+			- Semantic caching
+			- Content safety filters
+			- Prompt templates
+			- A/B testing support
+			- Token budgets
+			- Input/output validation
+			- Conversation storage
+			- Audit logging
+			- Event system
+			- Timeout management
+			- And 20+ more enterprise features
+
+			Advanced Features:
+			- LangChain integration (v4.0)
+			- Vector database support (v4.1)
+			- RAG - Retrieval-Augmented Generation (v4.2)
+			- Fine-tuning support (v5.0)
+
+			Provider Support:
+			- OpenAI: GPT-4o, GPT-4, GPT-3.5, DALL-E, Embeddings
+			- Anthropic: Claude 3.5 Sonnet, Opus, Haiku
+			- Google: Gemini Pro, Flash
+			- Ollama: All local models
+
+			All providers support:
+			- Streaming responses
+			- Embeddings (where available)
+			- Multi-modal/vision (where available)
+			- Function calling (where available)
+		</PackageReleaseNotes>
+		<!--<ApplicationIcon>Icon.png</ApplicationIcon>-->
+	</PropertyGroup>
+
+	<!-- Meta-package dependencies - references all other packages -->
+	<!--<ItemGroup>
+		<PackageReference Include="AIClient.Abstractions" Version="1.0.0" />
+		<PackageReference Include="AIClient.Core" Version="1.0.0" />
+		<PackageReference Include="AIClient.Providers" Version="1.0.0" />
+		<PackageReference Include="AIClient.DependencyInjection" Version="1.0.0" />
+	</ItemGroup>-->
+
+	<!-- Package Content -->
+	<ItemGroup>
+		<None Include="..\..\..\..\..\Users\gmohan.g\Desktop\Icon2.png">
+		  <Pack>True</Pack>
+		  <PackagePath>\</PackagePath>
+		</None>
+		<None Include="..\..\README.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\CHANGELOG.md" Pack="true" PackagePath="\" />
+		<None Include="..\..\LICENSE" Pack="true" PackagePath="\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.1" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\AIClient.Abstractions\AIClient.Abstractions.csproj" />
+	</ItemGroup>
+
+	
+</Project>

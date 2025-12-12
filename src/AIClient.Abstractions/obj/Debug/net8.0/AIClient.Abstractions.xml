@@ -1,0 +1,973 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>AIClient.Abstractions</name>
+    </assembly>
+    <members>
+        <member name="T:AIClient.Abstractions.AIException">
+            <summary>
+            Base exception for AI client errors
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.AIProviderException">
+            <summary>
+            Exception thrown when all provider fallbacks fail
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.CacheOptions">
+            <summary>
+            Base cache options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ChatDelta">
+            <summary>
+            Represents a streaming chunk from chat completion
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatDelta.Content">
+            <summary>
+            Incremental content delta
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatDelta.Role">
+            <summary>
+            Role (typically only in first chunk)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatDelta.FinishReason">
+            <summary>
+            Finish reason (only in final chunk)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatDelta.IsComplete">
+            <summary>
+            Whether this is the final chunk
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ChatMessage">
+            <summary>
+            Represents a single message in a chat conversation
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatMessage.Role">
+            <summary>
+            Role of the message sender (system, user, assistant, tool)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatMessage.Content">
+            <summary>
+            Content of the message
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatMessage.Name">
+            <summary>
+            Optional name identifier for the message sender
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatMessage.ToolCallId">
+            <summary>
+            Optional tool call ID (for tool responses)
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ChatRequest">
+            <summary>
+            Request for chat completion
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.Messages">
+            <summary>
+            List of messages in the conversation
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.Model">
+            <summary>
+            Model identifier (provider-specific or mapped)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.Temperature">
+            <summary>
+            Temperature for response randomness (0.0-2.0)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.MaxTokens">
+            <summary>
+            Maximum tokens to generate
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.TopP">
+            <summary>
+            Top-p nucleus sampling parameter
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.JsonMode">
+            <summary>
+            Enable JSON mode (force structured output)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.StopSequences">
+            <summary>
+            Stop sequences
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatRequest.User">
+            <summary>
+            Optional user identifier for tracking
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ChatResponse">
+            <summary>
+            Response from chat completion
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatResponse.Content">
+            <summary>
+            Generated content
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatResponse.FinishReason">
+            <summary>
+            Finish reason (stop, length, content_filter, etc.)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatResponse.Model">
+            <summary>
+            Model used for generation
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatResponse.Usage">
+            <summary>
+            Token usage information
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ChatResponse.Metadata">
+            <summary>
+            Provider-specific metadata
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.EmbeddingRequest">
+            <summary>
+            Request for generating embeddings
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingRequest.Inputs">
+            <summary>
+            Input text or texts to embed
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingRequest.Model">
+            <summary>
+            Model identifier for embeddings
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingRequest.User">
+            <summary>
+            Optional user identifier
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.EmbeddingResponse">
+            <summary>
+            Response containing embeddings
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingResponse.Embeddings">
+            <summary>
+            Generated embeddings
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingResponse.Model">
+            <summary>
+            Model used
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.EmbeddingResponse.Usage">
+            <summary>
+            Token usage
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.Embedding">
+            <summary>
+            Single embedding vector
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.Embedding.Index">
+            <summary>
+            Index in the request
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.Embedding.Vector">
+            <summary>
+            Embedding vector
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.IFineTuningService">
+            <summary>
+            Fine-tuning service interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.FineTuningRequest">
+            <summary>
+            Fine-tuning request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.FineTuningHyperparameters">
+            <summary>
+            Fine-tuning hyperparameters
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.FineTuningJob">
+            <summary>
+            Fine-tuning job
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.FineTuningStatus">
+            <summary>
+            Fine-tuning status
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.FineTuningMetrics">
+            <summary>
+            Fine-tuning metrics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.TrainingDataset">
+            <summary>
+            Training dataset
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.TrainingExample">
+            <summary>
+            Training example
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.IFineTuningDatasetBuilder">
+            <summary>
+            Fine-tuning dataset builder
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.IModelEvaluator">
+            <summary>
+            Model evaluation interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.EvaluationExample">
+            <summary>
+            Evaluation example
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.EvaluationResult">
+            <summary>
+            Evaluation result
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.FineTuning.ExampleResult">
+            <summary>
+            Individual example result
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IAIClient">
+            <summary>
+            Unified AI client interface
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIClient.ChatCompletionAsync(AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Execute non-streaming chat completion
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIClient.StreamChatAsync(AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Execute streaming chat completion
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIClient.GetEmbeddingsAsync(AIClient.Abstractions.EmbeddingRequest,System.Threading.CancellationToken)">
+            <summary>
+            Generate embeddings
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIClient.GetAvailableProviders">
+            <summary>
+            Get list of available providers
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIClient.SetPreferredProvider(System.String)">
+            <summary>
+            Set preferred provider for next request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IAIMetrics">
+            <summary>
+            Metrics and telemetry for AI operations
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIMetrics.RecordRequest(System.String,System.String,System.Int32,System.Int32,System.TimeSpan,System.Boolean)">
+            <summary>
+            Record request metrics
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIMetrics.StartActivity(System.String)">
+            <summary>
+            Start activity for distributed tracing
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIMetrics.GetSnapshot">
+            <summary>
+            Get aggregated statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MetricsSnapshot">
+            <summary>
+            Snapshot of metrics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ProviderMetrics">
+            <summary>
+            Provider-specific metrics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IAIProvider">
+            <summary>
+            Interface for AI provider implementations
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.IAIProvider.ProviderName">
+            <summary>
+            Provider name identifier
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIProvider.ChatCompletionAsync(AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Execute non-streaming chat completion
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIProvider.StreamChatAsync(AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Execute streaming chat completion
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIProvider.GetEmbeddingsAsync(AIClient.Abstractions.EmbeddingRequest,System.Threading.CancellationToken)">
+            <summary>
+            Generate embeddings
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IAIProvider.SupportsModel(System.String)">
+            <summary>
+            Check if provider supports the requested model
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IApiKeyManager">
+            <summary>
+            Manages API key rotation
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IApiKeyManager.GetNextKey(System.String)">
+            <summary>
+            Get next API key using rotation strategy
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IApiKeyManager.MarkKeyAsRateLimited(System.String,System.String,System.TimeSpan)">
+            <summary>
+            Mark key as rate limited
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IApiKeyManager.RegisterKeys(System.String,System.String[],AIClient.Abstractions.RotationStrategy)">
+            <summary>
+            Register API keys for a provider
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IApiKeyManager.GetStatistics(System.String)">
+            <summary>
+            Get key statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.AuditLoggingOptions">
+            <summary>
+            Audit logging options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ICircuitBreaker">
+            <summary>
+            Circuit breaker for provider fault tolerance
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ICircuitBreaker.State">
+            <summary>
+            Circuit breaker state
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICircuitBreaker.ExecuteAsync``1(System.Func{System.Threading.Tasks.Task{``0}},System.Threading.CancellationToken)">
+            <summary>
+            Execute action with circuit breaker protection
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICircuitBreaker.Reset">
+            <summary>
+            Reset circuit breaker to closed state
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICircuitBreaker.GetStatistics">
+            <summary>
+            Get failure statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.CircuitState">
+            <summary>
+            Circuit breaker state
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.CircuitBreakerStatistics">
+            <summary>
+            Circuit breaker statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ICostCalculator">
+            <summary>
+            Calculate costs for AI operations
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICostCalculator.CalculateCost(System.String,System.String,System.Int32,System.Int32)">
+            <summary>
+            Calculate cost for a completed request
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICostCalculator.GetPricing(System.String,System.String)">
+            <summary>
+            Get pricing information for a model
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICostCalculator.RegisterPricing(System.String,System.String,AIClient.Abstractions.ModelPricing)">
+            <summary>
+            Register custom pricing
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICostCalculator.GetCostSummary">
+            <summary>
+            Get total costs across all requests
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ICostCalculator.Reset">
+            <summary>
+            Reset cost tracking
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelPricing">
+            <summary>
+            Model pricing information
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.CostSummary">
+            <summary>
+            Cost summary across all operations
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ICostTracker">
+            <summary>
+            Cost tracker interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.CostTrackingOptions">
+            <summary>
+            Cost tracking options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IProviderHealthCheck">
+            <summary>
+            Health check for AI providers
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IProviderHealthCheck.CheckHealthAsync(System.Threading.CancellationToken)">
+            <summary>
+            Check provider health
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.IProviderHealthCheck.ProviderName">
+            <summary>
+            Provider name being checked
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.HealthCheckResult">
+            <summary>
+            Health check result
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.HealthStatus">
+            <summary>
+            Health status enumeration
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IMiddleware">
+            <summary>
+            Middleware for request/response pipeline
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IMiddleware.ProcessRequestAsync(AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Process request before it reaches provider
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IMiddleware.ProcessResponseAsync(AIClient.Abstractions.ChatResponse,System.Threading.CancellationToken)">
+            <summary>
+            Process response before returning to client
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IMiddleware.HandleErrorAsync(System.Exception,AIClient.Abstractions.ChatRequest,System.Threading.CancellationToken)">
+            <summary>
+            Handle errors in the pipeline
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.IMiddleware.Order">
+            <summary>
+            Middleware execution order (lower = earlier)
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IModelDiscovery">
+            <summary>
+            Discovers available models from providers
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelInfo">
+            <summary>
+            Model information
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelCapabilities">
+            <summary>
+            Model capabilities
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelLimits">
+            <summary>
+            Model limits
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelDiscoveryOptions">
+            <summary>
+            Model discovery options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IModelMapper">
+            <summary>
+            Maps model names between providers
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IModelMapper.MapToProvider(System.String,System.String)">
+            <summary>
+            Map generic model name to provider-specific name
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IModelMapper.GetEquivalentModels(System.String)">
+            <summary>
+            Get equivalent models across providers
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IModelMapper.RegisterMapping(System.String,System.String,System.String,AIClient.Abstractions.ModelCapabilities)">
+            <summary>
+            Register custom model mapping
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IModelMapper.GetCapabilities(System.String,System.String)">
+            <summary>
+            Get model capabilities
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ProviderModel">
+            <summary>
+            Provider model information
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ModelMapping">
+            <summary>
+            Model mapping configuration
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IRateLimiter">
+            <summary>
+            Rate limiter for controlling request throughput
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IRateLimiter.WaitAsync(System.Threading.CancellationToken)">
+            <summary>
+            Wait for permission to proceed with request
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IRateLimiter.TryAcquire">
+            <summary>
+            Try to acquire permission without waiting
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IRateLimiter.GetStatistics">
+            <summary>
+            Get current rate limit statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RateLimitStatistics">
+            <summary>
+            Rate limit statistics
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RateLimiterOptions">
+            <summary>
+            Rate limiter options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RegionOptions">
+            <summary>
+            Region options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.DeduplicationOptions">
+            <summary>
+            Deduplication options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IResponseCache">
+            <summary>
+            Cache for AI responses
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IResponseCache.GetAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Try to get cached response
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IResponseCache.SetAsync(System.String,AIClient.Abstractions.ChatResponse,System.TimeSpan,System.Threading.CancellationToken)">
+            <summary>
+            Store response in cache
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IResponseCache.GenerateCacheKey(AIClient.Abstractions.ChatRequest)">
+            <summary>
+            Generate cache key from request
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IResponseCache.ClearAsync(System.Threading.CancellationToken)">
+            <summary>
+            Clear cache
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ResponseCacheOptions">
+            <summary>
+            Response cache options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.IRetryStrategy">
+            <summary>
+            Advanced retry strategy
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IRetryStrategy.CalculateDelay(System.Int32,System.Exception)">
+            <summary>
+            Calculate next retry delay
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.IRetryStrategy.ShouldRetry(System.Exception,System.Int32)">
+            <summary>
+            Should retry this exception
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.IRetryStrategy.MaxAttempts">
+            <summary>
+            Maximum retry attempts
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RetryOptions">
+            <summary>
+            Retry options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RetryStrategyOptions">
+            <summary>
+            Retry strategy options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.StreamingChatResponse">
+            <summary>
+            Streaming chat response chunk
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.StreamingOptions">
+            <summary>
+            Streaming options
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ITimeoutManager">
+            <summary>
+            Manages request timeouts
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RequestOptions">
+            <summary>
+            Request options with timeout support
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.TimeoutOptions">
+            <summary>
+            Timeout configuration
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ITokenCounter">
+            <summary>
+            Interface for counting tokens in text
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ITokenCounter.CountTokens(System.String,System.String)">
+            <summary>
+            Count tokens in the given text
+            </summary>
+        </member>
+        <member name="M:AIClient.Abstractions.ITokenCounter.CountTokens(AIClient.Abstractions.ChatRequest)">
+            <summary>
+            Count tokens for a chat request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.IChain">
+            <summary>
+            LangChain-style chain interface for building AI workflows
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.ISequentialChain">
+            <summary>
+            Sequential chain that runs multiple steps in order
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.IChainStep">
+            <summary>
+            Individual step in a chain
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.ILLMChain">
+            <summary>
+            LLM chain for working with language models
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.IOutputParser">
+            <summary>
+            Parser for LLM outputs
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.IChainMemory">
+            <summary>
+            Memory interface for maintaining conversation context
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.ChainInput">
+            <summary>
+            Chain input data
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.ChainOutput">
+            <summary>
+            Chain output data
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.ChainResponse">
+            <summary>
+            Chain response
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.LangChain.IChainBuilder">
+            <summary>
+            Chain builder for fluent API
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.IMultiModalCapabilities">
+            <summary>
+            Multi-modal capabilities per provider
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.IMultiModalContent">
+            <summary>
+            Base interface for multi-modal content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.TextContent">
+            <summary>
+            Text content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.ImageContent">
+            <summary>
+            Image content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.AudioContent">
+            <summary>
+            Audio content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.VideoContent">
+            <summary>
+            Video content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.DocumentContent">
+            <summary>
+            Document content (PDF, Word, etc)
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.FileContent">
+            <summary>
+            Generic file content
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.IMultiModalConverter">
+            <summary>
+            Converts multi-modal content to provider-specific formats
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.MultiModalMessage">
+            <summary>
+            Multi-modal chat message supporting text, images, audio, video
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.MultiModal.MultiModalChatRequest">
+            <summary>
+            Multi-modal chat request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ProviderConfig">
+            <summary>
+            Configuration for an AI provider
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.ProviderName">
+            <summary>
+            Provider name (openai, anthropic, gemini, ollama, etc.)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.ApiKey">
+            <summary>
+            API key (if required)
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.BaseUrl">
+            <summary>
+            Base URL for API endpoint
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.DefaultModel">
+            <summary>
+            Default model to use
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.TimeoutSeconds">
+            <summary>
+            Request timeout in seconds
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.MaxRetries">
+            <summary>
+            Maximum retry attempts
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.ProviderConfig.AdditionalSettings">
+            <summary>
+            Additional provider-specific settings
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.ProviderHealth">
+            <summary>
+            Provider health status
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.IRAGEngine">
+            <summary>
+            RAG (Retrieval-Augmented Generation) engine interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.RAGRequest">
+            <summary>
+            RAG request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.RAGResponse">
+            <summary>
+            RAG response
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.RetrievedDocument">
+            <summary>
+            Retrieved document with score
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.IDocumentLoader">
+            <summary>
+            Document loader interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.Document">
+            <summary>
+            Document representation
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.RAGConfig">
+            <summary>
+            RAG configuration
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.RAG.IReranker">
+            <summary>
+            Reranker interface for improving retrieval results
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.TokenUsage">
+            <summary>
+            Token usage information for a completion
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.TokenUsage.PromptTokens">
+            <summary>
+            Number of tokens in the prompt
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.TokenUsage.CompletionTokens">
+            <summary>
+            Number of tokens in the completion
+            </summary>
+        </member>
+        <member name="P:AIClient.Abstractions.TokenUsage.TotalTokens">
+            <summary>
+            Total tokens used (prompt + completion)
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.IVectorDatabase">
+            <summary>
+            Vector database interface
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.VectorDocument">
+            <summary>
+            Vector document
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.VectorSearchRequest">
+            <summary>
+            Vector search request
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.VectorSearchResult">
+            <summary>
+            Vector search result
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.ScoredDocument">
+            <summary>
+            Document with similarity score
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.VectorDBProvider">
+            <summary>
+            Vector database provider types
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.VectorDBConfig">
+            <summary>
+            Vector database configuration
+            </summary>
+        </member>
+        <member name="T:AIClient.Abstractions.VectorDB.IEmbeddingGenerator">
+            <summary>
+            Embedding generator interface
+            </summary>
+        </member>
+    </members>
+</doc>

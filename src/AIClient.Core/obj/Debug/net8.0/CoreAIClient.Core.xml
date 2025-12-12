@@ -1,0 +1,352 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CoreAIClient.Core</name>
+    </assembly>
+    <members>
+        <member name="T:CoreAIClient.Core.AIMetrics">
+            <summary>
+            Metrics implementation for AI operations
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.ContentFilterMiddleware">
+            <summary>
+            Middleware for content filtering
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.CoreAIClientImplementation">
+            <summary>
+            Main AI client façade that routes requests to appropriate providers
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.CostCalculator">
+            <summary>
+            Cost calculator implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.DynamicModelMapper">
+            <summary>
+            Dynamic model mapper that uses model discovery instead of hardcoded mappings
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.DynamicProviderHealthCheck">
+            <summary>
+            Dynamic health check that uses cheapest model from discovery
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.FineTuning.OpenAIFineTuningService">
+            <summary>
+            OpenAI fine-tuning service implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.FineTuning.FineTuningDatasetBuilder">
+            <summary>
+            Fine-tuning dataset builder
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.FineTuning.ModelEvaluator">
+            <summary>
+            Model evaluator
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.IntelligentGracefulDegradation">
+            <summary>
+            Intelligent graceful degradation that builds fallback chains dynamically
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.JitteredRetryStrategy">
+            <summary>
+            Jittered exponential backoff retry strategy
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.SequentialChain">
+            <summary>
+            Sequential chain implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.FunctionalChainStep">
+            <summary>
+            Functional chain step wrapper
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.LLMChain">
+            <summary>
+            LLM chain for working with language models
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.InMemoryChainMemory">
+            <summary>
+            In-memory chain memory
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.JsonOutputParser">
+            <summary>
+            JSON output parser
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LangChain.ChainBuilder">
+            <summary>
+            Chain builder
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.LoggingMiddleware">
+            <summary>
+            Middleware for logging requests and responses
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.MemoryResponseCache">
+            <summary>
+            In-memory cache for AI responses
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.CacheOptions">
+            <summary>
+            Cache configuration options
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.IProviderModelDiscovery">
+            <summary>
+            Provider-specific model discovery
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.ModelMapper">
+            <summary>
+            Model mapper implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.MultiModal.MultiModalExtensions">
+            <summary>
+            Extension methods for creating multi-modal content
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.Pricing.IPricingProvider">
+            <summary>
+            Provides pricing information for models
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.Pricing.PricingProviderOptions">
+            <summary>
+            Pricing configuration options
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.ProviderCircuitBreaker">
+            <summary>
+            Circuit breaker implementation for provider fault tolerance
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.CircuitBreakerOptions">
+            <summary>
+            Circuit breaker configuration options
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.CircuitBreakerOpenException">
+            <summary>
+            Exception thrown when circuit breaker is open
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.ProviderHealthCheck">
+            <summary>
+            Health check implementation for providers
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RAG.RAGEngine">
+            <summary>
+            RAG engine implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RAG.DocumentChunker">
+            <summary>
+            Document chunker helper
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RAG.TextFileLoader">
+            <summary>
+            Text file document loader
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RAG.DirectoryLoader">
+            <summary>
+            Directory document loader
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RAG.ScoreBasedReranker">
+            <summary>
+            Simple reranker based on relevance scores
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.SafeJsonMode">
+            <summary>
+            Utilities for enforcing and repairing JSON outputs
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.Core.SafeJsonMode.ExtractAndRepairJson(System.String)">
+            <summary>
+            Attempt to extract and repair JSON from text that may contain markdown or other noise
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.Core.SafeJsonMode.JsonCodeBlockRegex">
+            <remarks>
+            Pattern:<br/>
+            <code>```(?:json)?\\s*(\\{[\\s\\S]*?\\}|\\[[\\s\\S]*?\\])\\s*```</code><br/>
+            Options:<br/>
+            <code>RegexOptions.Singleline</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match the string "```".<br/>
+            ○ Optional (greedy).<br/>
+                ○ Match the string "json".<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match with 2 alternative expressions.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match '{'.<br/>
+                        ○ Match any character lazily any number of times.<br/>
+                        ○ Match '}'.<br/>
+                    ○ Match a sequence of expressions.<br/>
+                        ○ Match '['.<br/>
+                        ○ Match any character lazily any number of times.<br/>
+                        ○ Match ']'.<br/>
+            ○ Match a whitespace character atomically any number of times.<br/>
+            ○ Match the string "```".<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="M:CoreAIClient.Core.SafeJsonMode.TrailingCommaRegex">
+            <remarks>
+            Pattern:<br/>
+            <code>,(\\s*[\\]}])</code><br/>
+            Options:<br/>
+            <code>RegexOptions.Multiline</code><br/>
+            Explanation:<br/>
+            <code>
+            ○ Match ','.<br/>
+            ○ 1st capture group.<br/>
+                ○ Match a whitespace character atomically any number of times.<br/>
+                ○ Match a character in the set []}].<br/>
+            </code>
+            </remarks>
+        </member>
+        <member name="T:CoreAIClient.Core.SimpleTokenCounter">
+            <summary>
+            Simple token counter using whitespace and punctuation approximation
+            For production, use provider-specific tokenizers (e.g., tiktoken for OpenAI)
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.StreamingHelper">
+            <summary>
+            Helper utilities for processing streaming responses
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.Core.StreamingHelper.ParseSSEStreamAsync(System.IO.Stream,System.Threading.CancellationToken)">
+            <summary>
+            Parse Server-Sent Events (SSE) stream
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.Core.StreamingHelper.ParseNDJsonStreamAsync(System.IO.Stream,System.Threading.CancellationToken)">
+            <summary>
+            Parse newline-delimited JSON stream
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.TokenBucketRateLimiter">
+            <summary>
+            Token bucket rate limiter implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.RateLimitOptions">
+            <summary>
+            Rate limit configuration options
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.VectorDB.InMemoryVectorDatabase">
+            <summary>
+            In-memory vector database implementation
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.VectorDB.OpenAIEmbeddingGenerator">
+            <summary>
+            OpenAI embedding generator
+            </summary>
+        </member>
+        <member name="T:CoreAIClient.Core.VectorDB.DocumentChunker">
+            <summary>
+            Document chunker for splitting large documents
+            </summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the JsonCodeBlockRegex method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.JsonCodeBlockRegex_0.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1">
+            <summary>Custom <see cref="T:System.Text.RegularExpressions.Regex"/>-derived type for the TrailingCommaRegex method.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.Instance">
+            <summary>Cached, thread-safe singleton instance.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.#ctor">
+            <summary>Initializes the instance.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory">
+            <summary>Provides a factory for creating <see cref="T:System.Text.RegularExpressions.RegexRunner"/> instances to be used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory.CreateInstance">
+            <summary>Creates an instance of a <see cref="T:System.Text.RegularExpressions.RegexRunner"/> used by methods on <see cref="T:System.Text.RegularExpressions.Regex"/>.</summary>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory.Runner">
+            <summary>Provides the runner that contains the custom logic implementing the specified regular expression.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory.Runner.Scan(System.ReadOnlySpan{System.Char})">
+            <summary>Scan the <paramref name="inputSpan"/> starting from base.runtextstart for the next match.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory.Runner.TryFindNextPossibleStartingPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Search <paramref name="inputSpan"/> starting from base.runtextpos for the next location a match could possibly start.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if a possible match was found; false if no more matches are possible.</returns>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.TrailingCommaRegex_1.RunnerFactory.Runner.TryMatchAtCurrentPosition(System.ReadOnlySpan{System.Char})">
+            <summary>Determine whether <paramref name="inputSpan"/> at base.runtextpos is a match for the regular expression.</summary>
+            <param name="inputSpan">The text being scanned by the regular expression.</param>
+            <returns>true if the regular expression matches at the current position; otherwise, false.</returns>
+        </member>
+        <member name="T:System.Text.RegularExpressions.Generated.Utilities">
+            <summary>Helper methods used by generated <see cref="T:System.Text.RegularExpressions.Regex"/>-derived implementations.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout">
+            <summary>Default timeout value set in <see cref="T:System.AppContext"/>, or <see cref="F:System.Text.RegularExpressions.Regex.InfiniteMatchTimeout"/> if none was set.</summary>
+        </member>
+        <member name="F:System.Text.RegularExpressions.Generated.Utilities.s_hasTimeout">
+            <summary>Whether <see cref="F:System.Text.RegularExpressions.Generated.Utilities.s_defaultTimeout"/> is non-infinite.</summary>
+        </member>
+        <member name="M:System.Text.RegularExpressions.Generated.Utilities.StackPush(System.Int32[]@,System.Int32@,System.Int32,System.Int32)">
+            <summary>Pushes 2 values onto the backtracking stack.</summary>
+        </member>
+    </members>
+</doc>

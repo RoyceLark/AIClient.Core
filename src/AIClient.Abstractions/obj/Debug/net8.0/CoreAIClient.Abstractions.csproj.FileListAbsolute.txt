@@ -1,0 +1,14 @@
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.csproj.AssemblyReference.cache
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.GeneratedMSBuildEditorConfig.editorconfig
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.AssemblyInfoInputs.cache
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.AssemblyInfo.cs
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.csproj.CoreCompileInputs.cache
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\bin\Debug\net8.0\CoreAIClient.Abstractions.deps.json
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\bin\Debug\net8.0\CoreAIClient.Abstractions.dll
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\bin\Debug\net8.0\CoreAIClient.Abstractions.pdb
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\bin\Debug\net8.0\CoreAIClient.Abstractions.xml
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.dll
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\refint\CoreAIClient.Abstractions.dll
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.xml
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\CoreAIClient.Abstractions.pdb
+C:\Source\LLM\CoreAIClient\src\CoreAIClient.Abstractions\obj\Debug\net8.0\ref\CoreAIClient.Abstractions.dll
