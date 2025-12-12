@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CoreAIClient.DependencyInjection</name>
+    </assembly>
+    <members>
+        <member name="M:CoreAIClient.DependencyInjection.CoreAIClientBuilder.UseVectorDatabase(CoreAIClient.Abstractions.VectorDB.VectorDBConfig)">
+            <summary>
+            Register Vector Database
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.DependencyInjection.CoreAIClientBuilder.UseRAG(CoreAIClient.Abstractions.RAG.RAGConfig)">
+            <summary>
+            Register RAG engine
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.DependencyInjection.CoreAIClientBuilder.UseLangChain">
+            <summary>
+            Register LangChain components
+            </summary>
+        </member>
+        <member name="M:CoreAIClient.DependencyInjection.CoreAIClientBuilder.UseFineTuning(System.String)">
+            <summary>
+            Register Fine-tuning service
+            </summary>
+        </member>
+    </members>
+</doc>

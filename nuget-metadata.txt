@@ -1,0 +1,67 @@
+# NuGet Package Metadata
+
+## CoreAIClient (Main Package)
+
+**Package ID:** CoreAIClient
+**Title:** CoreAIClient - Unified AI/LLM Client for .NET
+**Description:** 
+A unified, provider-agnostic AI/LLM client library for .NET 8+. Provides a single consistent API for interacting with OpenAI, Anthropic, Google Gemini, and local models via Ollama. Features include streaming support, automatic fallback, retry logic, and full dependency injection integration.
+
+**Tags:** ai, llm, openai, anthropic, gemini, claude, ollama, chat, completion, embedding, streaming
+
+**Release Notes (v1.0.0):**
+- Initial release
+- Support for OpenAI, Anthropic, Google Gemini, and Ollama
+- Unified IAIClient interface
+- Streaming via IAsyncEnumerable
+- Automatic provider fallback
+- Built-in retry logic with Polly
+- Token counting support
+- JSON mode
+- Full DI support
+
+**Icon:** You should add an icon.png file (128x128px)
+**Project URL:** https://github.com/yourusername/CoreAIClient
+**License:** MIT
+**Repository:** https://github.com/yourusername/CoreAIClient
+
+## Installation
+
+```bash
+# Main package
+dotnet add package CoreAIClient
+
+# Provider packages
+dotnet add package CoreAIClient.Providers.OpenAI
+dotnet add package CoreAIClient.Providers.Anthropic
+dotnet add package CoreAIClient.Providers.GoogleGemini
+dotnet add package CoreAIClient.Providers.Ollama
+
+# Dependency injection
+dotnet add package CoreAIClient.DependencyInjection
+```
+
+## Minimum Requirements
+
+- .NET 8.0 or later
+- C# 12 or later
+
+## Dependencies
+
+### CoreAIClient.Core
+- Microsoft.Extensions.Http >= 8.0.0
+- Microsoft.Extensions.Logging.Abstractions >= 8.0.0
+- Polly >= 8.2.0
+- System.Text.Json >= 8.0.0
+
+### Provider Packages
+- Microsoft.Extensions.Http >= 8.0.0
+
+### DependencyInjection Package
+- Microsoft.Extensions.DependencyInjection.Abstractions >= 8.0.0
+
+## Support
+
+- Documentation: https://github.com/yourusername/CoreAIClient/wiki
+- Issues: https://github.com/yourusername/CoreAIClient/issues
+- Discussions: https://github.com/yourusername/CoreAIClient/discussions
